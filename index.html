@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4주차 — 팬 중심 사고 | 크래프톤 AI 캐릭터 공모전</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0a0a0f;min-height:100vh;display:flex;flex-direction:column;align-items:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:2rem 1.25rem;}
+
+.sys-tag{font-size:10px;font-weight:500;letter-spacing:0.14em;color:#D4537E;border:1px solid rgba(212,83,126,0.4);border-radius:4px;padding:3px 12px;display:inline-block;margin-bottom:10px;}
+.main-title{font-size:24px;font-weight:500;color:#fff;margin-bottom:6px;text-align:center;}
+.main-sub{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:2rem;text-align:center;line-height:1.6;}
+
+.announce-card{width:100%;max-width:560px;background:#13131f;border:1px solid rgba(212,83,126,0.25);border-radius:16px;padding:1.75rem;margin-bottom:1rem;}
+.week-badge{display:inline-block;background:rgba(212,83,126,0.15);border:1px solid rgba(212,83,126,0.3);border-radius:6px;padding:4px 12px;font-size:11px;font-weight:500;color:#D4537E;letter-spacing:0.08em;margin-bottom:16px;}
+.announce-body{font-size:14px;color:rgba(255,255,255,0.85);line-height:1.9;white-space:pre-wrap;margin-bottom:20px;}
+.announce-body b{color:#fff;font-weight:500;}
+
+.reward-row{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.reward-item{display:flex;align-items:flex-start;gap:10px;background:#0d0d1a;border-radius:8px;padding:10px 14px;}
+.reward-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.reward-text{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.5;}
+.reward-text b{color:#fff;font-weight:500;}
+
+.value-tag{background:rgba(212,83,126,0.08);border:1px solid rgba(212,83,126,0.2);border-radius:8px;padding:12px 14px;margin-bottom:20px;font-size:13px;color:#F4C0D1;line-height:1.6;text-align:center;}
+
+.divider{border:none;border-top:1px solid #1e1e2e;margin-bottom:20px;}
+
+.btn-stack{display:flex;flex-direction:column;gap:10px;}
+
+.slack-btn{width:100%;background:#4A154B;color:#fff;border:none;border-radius:10px;padding:15px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;transition:background 0.2s,transform 0.1s;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:0.02em;}
+.slack-btn:hover{background:#6b1f6c;transform:scale(1.02);}
+.slack-btn:active{transform:scale(0.97);}
+
+.submit-btn{width:100%;background:#D4537E;color:#fff;border:none;border-radius:10px;padding:15px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;transition:background 0.2s,transform 0.1s;text-decoration:none;display:block;text-align:center;letter-spacing:0.02em;}
+.submit-btn:hover{background:#993556;transform:scale(1.02);}
+.submit-btn:active{transform:scale(0.97);}
+
+.hint{font-size:11px;color:rgba(255,255,255,0.2);text-align:center;margin-top:10px;line-height:1.7;}
+
+.slack-icon{width:20px;height:20px;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<div class="sys-tag">4주차 — 팬 중심 사고</div>
+<div class="main-title">이제 자랑할 시간이에요!</div>
+<div class="main-sub">3주 동안 만든 AI 캐릭터를<br>슬랙에 공유하고 서로의 첫 번째 팬이 되어주세요 💙</div>
+
+<div class="announce-card">
+  <div class="week-badge">WEEK 4 MISSION OPEN</div>
+
+  <div class="announce-body">🌟 <b>[Week 4] 이제 자랑할 시간이에요!</b>
+
+3주 동안 열심히 만드신 AI 캐릭터, 이제 세상(사내)에 공개할 때가 왔습니다 🙌
+
+여러분이 만든 캐릭터를 스레드에 올려주세요!
+완성도 상관없어요. 웃긴 것도 환영, 진지한 것도 환영 🙏</div>
+
+  <div class="reward-row">
+    <div class="reward-item">
+      <div class="reward-icon">🎁</div>
+      <div class="reward-text"><b>참여 추첨</b> — 공유자 전원 응모 (당첨자 발표 금요일)</div>
+    </div>
+    <div class="reward-item">
+      <div class="reward-icon">🏆</div>
+      <div class="reward-text"><b>인기상</b> — 이모지 반응 가장 많이 받은 캐릭터</div>
+    </div>
+    <div class="reward-item">
+      <div class="reward-icon">💬</div>
+      <div class="reward-text"><b>댓글 응원</b> — 동료 캐릭터에 따뜻한 한 마디도 미션!</div>
+    </div>
+  </div>
+
+  <div class="value-tag">
+    핵심가치 "팬 중심 사고" — 우리가 서로의 첫 번째 팬이 되는 주간입니다 💙
+  </div>
+
+  <hr class="divider">
+
+  <div class="btn-stack">
+    <a class="slack-btn" id="slack-btn" href="#" onclick="openSlack(event)">
+      <svg class="slack-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.687 8.834a2.528 2.528 0 0 1-2.521 2.521 2.527 2.527 0 0 1-2.521-2.521V2.522A2.527 2.527 0 0 1 15.166 0a2.528 2.528 0 0 1 2.521 2.522v6.312zM15.166 18.956a2.528 2.528 0 0 1 2.521 2.522A2.528 2.528 0 0 1 15.166 24a2.527 2.527 0 0 1-2.521-2.522v-2.522h2.521zM15.166 17.687a2.527 2.527 0 0 1-2.521-2.521 2.526 2.526 0 0 1 2.521-2.521h6.312A2.527 2.527 0 0 1 24 15.166a2.528 2.528 0 0 1-2.522 2.521h-6.312z" fill="white"/>
+      </svg>
+      슬랙에서 캐릭터 공유하기 →
+    </a>
+    <a class="submit-btn" href="https://tally.so/r/xXy2VJ" target="_blank">
+      제출 바로가기 →
+    </a>
+  </div>
+
+  <div class="hint" id="hint-text">슬랙 앱이 설치되어 있으면 자동으로 앱이 열려요.<br>없으면 슬랙 웹으로 연결돼요.</div>
+</div>
+
+<script>
+// ✏️ 채널 ID가 생기면 아래 CHANNEL_ID 값만 바꿔주세요
+// 예: var CHANNEL_ID = "C08XXXXXXXX";
+// 채널 ID 없으면 그냥 슬랙 홈으로 열립니다
+var CHANNEL_ID = "";
+var WORKSPACE = "krafton"; // 워크스페이스 이름 (slack URL 앞부분)
+
+function openSlack(e){
+  e.preventDefault();
+
+  var appUrl, webUrl;
+
+  if(CHANNEL_ID){
+    appUrl = "slack://channel?team=&id=" + CHANNEL_ID;
+    webUrl = "https://app.slack.com/client/" + CHANNEL_ID;
+  } else {
+    appUrl = "slack://open";
+    webUrl = "https://" + WORKSPACE + ".slack.com";
+  }
+
+  // 앱 시도 후 1.5초 안에 반응 없으면 웹으로 fallback
+  var start = Date.now();
+  var fallback = setTimeout(function(){
+    if(Date.now() - start < 2000){
+      window.open(webUrl, "_blank");
+    }
+  }, 1500);
+
+  window.location = appUrl;
+}
+</script>
+</body>
+</html>
